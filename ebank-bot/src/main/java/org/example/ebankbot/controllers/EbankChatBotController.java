@@ -1,5 +1,6 @@
 package org.example.ebankbot.controllers;
 
+import org.example.ebankbot.agents.EbankAIAgent;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
@@ -9,23 +10,16 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class EbankChatBotController {
-    private ChatClient chatClient;
+    private EbankAIAgent ebankAIAgent;
 
-
-    public EbankChatBotController(ChatClient.Builder chatClient, ChatMemory chatMemory) {
-        this.chatClient = chatClient
-                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory)
-                        .build())
-                .build();
+    public EbankChatBotController(EbankAIAgent ebankAIAgent) {
+        this.ebankAIAgent = ebankAIAgent;
     }
+
 
     @GetMapping("/chat")
     public String chat(@RequestParam String query,
                        @RequestParam(defaultValue = "default") String conversationId) {
-        return chatClient.prompt()
-                .user(query)
-                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
-                .call()
-                .content();
+       return ebankAIAgent.chat(query);
     }
 }

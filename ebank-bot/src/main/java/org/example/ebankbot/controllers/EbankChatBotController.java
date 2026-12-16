@@ -20,6 +20,6 @@ public class EbankChatBotController {
     @GetMapping("/chat")
     public String chat(@RequestParam String query,
                        @RequestParam(defaultValue = "default") String conversationId) {
-       return ebankAIAgent.chat(query);
+        return ebankAIAgent.chat(query, conversationId);
     }
 }

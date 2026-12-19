@@ -7,6 +7,8 @@ import org.example.ebankservice.entities.BankAccount;
 import org.example.ebankservice.feign.CustomerRestClient;
 import org.example.ebankservice.model.Customer;
 import org.example.ebankservice.repository.BankAccountRepository;
+import org.springframework.ai.mcp.annotation.McpTool;
+import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -19,11 +21,13 @@ public class EbankService {
         this.customerRestClient = customerRestClient;
     }
 
+    @McpTool(description = "Get all Bank accounts")
     public List<BankAccount> getAllBankAccount(){
         return accountRepository.findAll();
     }
 
-    public BankAccount getBankAccountById(String id){
+    @McpTool(description = "Get a bank account by id")
+    public BankAccount getBankAccountById(@McpToolParam(description = "The bank account id") String id){
         BankAccount bankAccount = accountRepository.findById(id)
               .orElseThrow(()->new RuntimeException("Account Not Found"));
         bankAccount.setCustomer(
@@ -31,7 +35,8 @@ public class EbankService {
         return bankAccount;
     };
 
-    public BankAccount save(BankAccount bankAccount){
+    @McpTool(description = "Save a new bank Account")
+    public BankAccount save(@McpToolParam(description = "The bank account to save(balance, type, customerId)") BankAccount bankAccount){
         try{
             Customer customer = customerRestClient.getCustomerById(bankAccount.getCustomerId());
             bankAccount.setId(UUID.randomUUID().toString());

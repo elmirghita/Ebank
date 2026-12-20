@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 
 @Component({
@@ -8,6 +8,5 @@ import {HttpClient} from '@angular/common/http';
   templateUrl: './accounts.html',
 })
 export class Accounts {
-  constructor(private http:HttpClient) {
-  }
+  private http = inject(HttpClient)
 }

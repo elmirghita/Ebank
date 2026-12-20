@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import {HttpClient} from '@angular/common/http';
 
 @Component({
   imports: [],
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './accounts.css',
   templateUrl: './accounts.html',
 })
-export class Accounts {}
+export class Accounts {
+  constructor(private http:HttpClient) {
+  }
+}

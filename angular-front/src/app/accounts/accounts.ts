@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {AsyncPipe} from '@angular/common';
 import {AccountList, RequestStatus} from '../models/account.model';
 import {catchError, map, Observable, of} from 'rxjs';
+import {LoadingService} from '../services/loading';
 
 @Component({
   imports: [
@@ -14,6 +15,7 @@ import {catchError, map, Observable, of} from 'rxjs';
 })
 export class Account {
   private http = inject(HttpClient)
+  public loadService = inject(LoadingService)
   accounts$ : Observable<AccountList> = this.http.get<Account[]>
   ("http://localhost:9999/EBANK-SERVICE/accounts").pipe(
     map(resp => {

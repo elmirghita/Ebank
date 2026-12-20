@@ -12,5 +12,5 @@ import {AsyncPipe} from '@angular/common';
 })
 export class Accounts {
   private http = inject(HttpClient)
-  accounts$ = this.http.get<any>("http://localhost:9999/CUSTOMER-SERVICE/customers")
+  accounts$ = this.http.get<any>("http://localhost:9999/EBANK-SERVICE/accounts")
 }

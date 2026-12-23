@@ -20,7 +20,7 @@ export class BotUi {
   query : any;
   http = inject(HttpClient);
   response$! : Observable<any>
-  public loadingService = inject(LoadingService)
+  public loadService = inject(LoadingService)
   askAgent(){
      this.response$ = this.http
        .get("http://localhost:9999/EBANK-BOT/chat?query=la%20liste%20des%20comptes%20bancaires" + this.query, {responseType:'text'});

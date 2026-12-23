@@ -22,8 +22,9 @@ public class EbankChatBotController {
 
 
     @GetMapping(value = "/chat", produces = MediaType.TEXT_PLAIN_VALUE)
-    public String chat(@RequestParam Prompt prompt,
+    public String chat(@RequestParam String query,
                        @RequestParam(defaultValue = "default") String conversationId) {
-        return ebankAIAgent.chat(prompt, conversationId);
+
+        return ebankAIAgent.chat(new Prompt(query), conversationId);
     }
 }
